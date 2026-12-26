@@ -1,0 +1,17 @@
+{
+  "entity": {
+    "button": {
+      "reconnect": {
+        "default": "mdi:lan-connect"
+      }
+    },
+    "sensor": {
+      "last_repair": {
+        "default": "mdi:wrench-clock"
+      },
+      "status": {
+        "default": "mdi:access-point-network"
+      }
+    }
+  }
+}

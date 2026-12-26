@@ -1,0 +1,25 @@
+{
+  "domain": "ocstat",
+  "name": "Ocstat / SmartTherm (local)",
+  "categories": [
+    "climate.thermostats_heating"
+  ],
+  "codeowners": [
+    "@bogi0704"
+  ],
+  "config_flow": true,
+  "connectivity": [
+    "mqtt",
+    "network"
+  ],
+  "dependencies": [
+    "network"
+  ],
+  "documentation": "https://github.com/bogi0704-org/ha-ocstat-local",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/bogi0704-org/ha-ocstat-local/issues",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

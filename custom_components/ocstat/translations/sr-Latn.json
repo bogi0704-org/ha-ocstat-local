@@ -1,0 +1,103 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Poveži prijemnike sa Home Assistant-om",
+        "description": "Unesi MQTT nalog koji prijemnici termostata treba da koriste. Prijemnici ga čuvaju.",
+        "data": {
+          "host": "Adresa MQTT brokera",
+          "port": "Port",
+          "username": "Korisničko ime",
+          "password": "Lozinka",
+          "address": "Adresa prijemnika (opciono)"
+        },
+        "data_description": {
+          "host": "IP adresa brokera koju vide prijemnici, obično adresa Home Assistant-a.",
+          "username": "Preporučuje se poseban nalog za prijemnike.",
+          "address": "Potrebno samo ako se prijemnici ne pronađu automatski."
+        }
+      },
+      "receivers": {
+        "title": "Izaberi prijemnike",
+        "description": "Oko minut posle podešavanja, svaki izabrani prijemnik koji još nije povezan sa ovim brokerom biće podešen i njegov Wi-Fi modul će se jednom restartovati. Samo grejanje se ne uključuje i ne isključuje.",
+        "data": {
+          "receivers": "Prijemnici",
+          "keep_cloud": "Zadrži rad SmartTherm aplikacije"
+        },
+        "data_description": {
+          "keep_cloud": "Zadržava drugu vezu sa cloud-om proizvođača."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "MQTT broker nije dostupan",
+      "internal_host": "Koristi IP adresu ili puno ime hosta. Ovo ime radi samo unutar Home Assistant-a.",
+      "invalid_auth": "MQTT broker je odbio prijavu",
+      "invalid_characters": "Zarezi i kontrolni znakovi nisu mogući",
+      "no_receivers": "Nije pronađen nijedan SmartTherm / Ocstat prijemnik",
+      "none_selected": "Izaberi bar jedan prijemnik"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opcije",
+        "data": {
+          "auto_repair": "Automatski popravi vezu",
+          "keep_cloud": "Zadrži rad SmartTherm aplikacije"
+        },
+        "data_description": {
+          "auto_repair": "Proverava na svakih 5 minuta. Najviše 3 popravke po prijemniku za 6 sati.",
+          "keep_cloud": "Zadržava drugu vezu sa cloud-om proizvođača."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "ha_link": {
+        "name": "Veza sa Home Assistant-om"
+      },
+      "cloud_link": {
+        "name": "Veza sa cloud-om aplikacije"
+      }
+    },
+    "button": {
+      "reconnect": {
+        "name": "Poveži ponovo"
+      }
+    },
+    "sensor": {
+      "last_repair": {
+        "name": "Poslednja popravka"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "connected": "Povezan",
+          "not_connected": "Nije povezan",
+          "broker_unavailable": "MQTT broker nije dostupan",
+          "repair_failed": "Popravka nije uspela",
+          "unreachable": "Nije dostupan"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "broker_unavailable": {
+      "message": "MQTT broker nije dostupan, prijemnik nije menjan."
+    },
+    "not_connected": {
+      "message": "Prijemnik se nije povezao. Proveri status i pokušaj ponovo."
+    },
+    "unreachable": {
+      "message": "Prijemnik ne odgovara. Proveri struju i Wi-Fi."
+    }
+  },
+  "issues": {
+    "repair_failed": {
+      "title": "{name} ne može da se poveže",
+      "description": "Veza je popravljena {tries} puta u roku od {hours} sati i ponovo je prekinuta ili nije uspostavljena. Automatska popravka je pauzirana dok to vreme ne prođe.\n\nProveri struju i Wi-Fi prijemnika, pa pritisni **Poveži ponovo** na stranici uređaja."
+    }
+  }
+}

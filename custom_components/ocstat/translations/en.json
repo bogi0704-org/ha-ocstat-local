@@ -1,0 +1,103 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect the receivers to Home Assistant",
+        "description": "Enter the MQTT login that the thermostat receivers should use. The receivers store it.",
+        "data": {
+          "host": "MQTT broker address",
+          "port": "Port",
+          "username": "Username",
+          "password": "Password",
+          "address": "Receiver address (optional)"
+        },
+        "data_description": {
+          "host": "IP address of the broker as seen by the receivers, usually the address of Home Assistant.",
+          "username": "A separate login for the receivers is recommended.",
+          "address": "Only needed if the receivers are not found automatically."
+        }
+      },
+      "receivers": {
+        "title": "Choose the receivers",
+        "description": "About a minute after setup, each selected receiver that is not connected to this broker yet is configured and its Wi-Fi module restarts once. The heating itself is not switched.",
+        "data": {
+          "receivers": "Receivers",
+          "keep_cloud": "Keep the SmartTherm app working"
+        },
+        "data_description": {
+          "keep_cloud": "Keeps a second connection to the manufacturer's cloud."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "The MQTT broker cannot be reached",
+      "internal_host": "Use an IP address or full host name. This name only works inside Home Assistant.",
+      "invalid_auth": "The MQTT broker refused the login",
+      "invalid_characters": "Commas and control characters are not possible",
+      "no_receivers": "No SmartTherm / Ocstat receiver found",
+      "none_selected": "Select at least one receiver"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "auto_repair": "Repair the connection automatically",
+          "keep_cloud": "Keep the SmartTherm app working"
+        },
+        "data_description": {
+          "auto_repair": "Checks every 5 minutes. At most 3 repairs per receiver in 6 hours.",
+          "keep_cloud": "Keeps a second connection to the manufacturer's cloud."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "ha_link": {
+        "name": "Connection to Home Assistant"
+      },
+      "cloud_link": {
+        "name": "Connection to the app cloud"
+      }
+    },
+    "button": {
+      "reconnect": {
+        "name": "Reconnect"
+      }
+    },
+    "sensor": {
+      "last_repair": {
+        "name": "Last repair"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "connected": "Connected",
+          "not_connected": "Not connected",
+          "broker_unavailable": "MQTT broker unavailable",
+          "repair_failed": "Repair failed",
+          "unreachable": "Unreachable"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "broker_unavailable": {
+      "message": "The MQTT broker cannot be reached, so the receiver was not changed."
+    },
+    "not_connected": {
+      "message": "The receiver did not connect. Check the status and try again."
+    },
+    "unreachable": {
+      "message": "The receiver does not answer. Check its power and Wi-Fi."
+    }
+  },
+  "issues": {
+    "repair_failed": {
+      "title": "{name} cannot be reconnected",
+      "description": "The connection was repaired {tries} times within {hours} hours and was lost again or never came back. Automatic repair pauses until this time has passed.\n\nCheck the power supply and Wi-Fi of the receiver, then press **Reconnect** on its device page."
+    }
+  }
+}

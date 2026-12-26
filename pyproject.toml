@@ -1,0 +1,13 @@
+[tool.pytest.ini_options]
+# Home Assistant must be imported before the other plugins import httpx
+addopts = "-p pytest_homeassistant"
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP"]

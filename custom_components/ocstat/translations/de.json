@@ -1,0 +1,103 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Empfänger mit Home Assistant verbinden",
+        "description": "Gib die MQTT-Zugangsdaten ein, die die Thermostat-Empfänger verwenden sollen. Die Empfänger speichern sie.",
+        "data": {
+          "host": "Adresse des MQTT-Brokers",
+          "port": "Port",
+          "username": "Benutzername",
+          "password": "Passwort",
+          "address": "Adresse des Empfängers (optional)"
+        },
+        "data_description": {
+          "host": "IP-Adresse des Brokers aus Sicht der Empfänger, meist die Adresse von Home Assistant.",
+          "username": "Empfohlen ist ein eigener Zugang für die Empfänger.",
+          "address": "Nur nötig, wenn die Empfänger nicht automatisch gefunden werden."
+        }
+      },
+      "receivers": {
+        "title": "Empfänger auswählen",
+        "description": "Etwa eine Minute nach der Einrichtung wird jeder ausgewählte Empfänger, der noch nicht mit diesem Broker verbunden ist, eingestellt. Sein WLAN-Modul startet dabei einmal neu. Die Heizung selbst wird nicht geschaltet.",
+        "data": {
+          "receivers": "Empfänger",
+          "keep_cloud": "SmartTherm-App weiter nutzen"
+        },
+        "data_description": {
+          "keep_cloud": "Behält eine zweite Verbindung zur Cloud des Herstellers."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Der MQTT-Broker ist nicht erreichbar",
+      "internal_host": "Verwende eine IP-Adresse oder einen vollständigen Hostnamen. Dieser Name funktioniert nur innerhalb von Home Assistant.",
+      "invalid_auth": "Der MQTT-Broker hat die Anmeldung abgelehnt",
+      "invalid_characters": "Kommas und Steuerzeichen sind nicht möglich",
+      "no_receivers": "Kein SmartTherm-/Ocstat-Empfänger gefunden",
+      "none_selected": "Wähle mindestens einen Empfänger aus"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Optionen",
+        "data": {
+          "auto_repair": "Verbindung automatisch reparieren",
+          "keep_cloud": "SmartTherm-App weiter nutzen"
+        },
+        "data_description": {
+          "auto_repair": "Prüft alle 5 Minuten. Höchstens 3 Reparaturen pro Empfänger in 6 Stunden.",
+          "keep_cloud": "Behält eine zweite Verbindung zur Cloud des Herstellers."
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "ha_link": {
+        "name": "Verbindung zu Home Assistant"
+      },
+      "cloud_link": {
+        "name": "Verbindung zur App-Cloud"
+      }
+    },
+    "button": {
+      "reconnect": {
+        "name": "Neu verbinden"
+      }
+    },
+    "sensor": {
+      "last_repair": {
+        "name": "Letzte Reparatur"
+      },
+      "status": {
+        "name": "Status",
+        "state": {
+          "connected": "Verbunden",
+          "not_connected": "Nicht verbunden",
+          "broker_unavailable": "MQTT-Broker nicht erreichbar",
+          "repair_failed": "Reparatur fehlgeschlagen",
+          "unreachable": "Nicht erreichbar"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "broker_unavailable": {
+      "message": "Der MQTT-Broker ist nicht erreichbar, der Empfänger wurde nicht geändert."
+    },
+    "not_connected": {
+      "message": "Der Empfänger hat sich nicht verbunden. Prüfe den Status und versuche es erneut."
+    },
+    "unreachable": {
+      "message": "Der Empfänger antwortet nicht. Prüfe Strom und WLAN."
+    }
+  },
+  "issues": {
+    "repair_failed": {
+      "title": "{name} lässt sich nicht verbinden",
+      "description": "Die Verbindung wurde innerhalb von {hours} Stunden {tries}-mal repariert und ging wieder verloren oder kam nicht zustande. Die automatische Reparatur pausiert, bis diese Zeit vorbei ist.\n\nPrüfe Strom und WLAN des Empfängers und drücke dann **Neu verbinden** auf der Geräteseite."
+    }
+  }
+}
