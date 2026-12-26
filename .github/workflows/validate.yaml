@@ -34,3 +34,5 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
+          # Only needed for the public catalog. Remove after adding topics to the repository.
+          ignore: topics
